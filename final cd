@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LEARNORA — Courses</title>
+  <style>
+    /* Reset-ish */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#0b0b0b;color:#fff;line-height:1.5}
+
+    header{padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;flex-direction:column}
+    .brand h1{font-size:20px;letter-spacing:1px;margin-bottom:2px}
+    .brand small{font-size:12px;opacity:0.8}
+
+    nav a{color:#fff;text-decoration:none;margin-left:14px;font-weight:600;opacity:0.9}
+
+    .hero{padding:36px 24px;text-align:center}
+    .hero h2{font-size:28px;margin-bottom:10px}
+    .hero p{max-width:900px;margin:0 auto 18px;color:#ddd}
+
+    .video-wrap{display:flex;justify-content:center;margin:18px 0}
+    iframe{max-width:100%;border-radius:8px}
+
+    .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;padding:24px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:18px;border-radius:12px}
+    .card h3{margin-bottom:8px}
+    .meta{font-size:13px;color:#cfcfcf;margin-bottom:12px}
+    .features{font-size:14px;margin:10px 0 14px;color:#e8e8e8}
+    .price{font-weight:800;font-size:20px;margin-bottom:12px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+    .btn-primary{background:#08c37b;color:#002013}
+    .btn-outline{border:1px solid rgba(255,255,255,0.08);color:#fff;background:transparent}
+
+    .grid-2{display:grid;grid-template-columns:1fr 320px;gap:18px;padding:24px}
+    .about, .contact{background:transparent}
+
+    footer{padding:20px 24px;border-top:1px solid rgba(168, 164, 164, 0.04);text-align:center;color:#bbb}
+
+    .tags{margin-top:8px}
+    .tag{display:inline-block;background:rgba(255,255,255,0.05);padding:6px 10px;border-radius:999px;margin-right:8px;font-size:12px}
+
+    /* responsive tweaks */
+    @media (max-width:880px){.grid-2{grid-template-columns:1fr}}
+
+    /* small utility */
+    .center{text-align:center}
+    .muted{color:#bdbdbd;font-size:14px}
+
+    .course-meta{display:flex;justify-content:space-between;align-items:center}
+
+    /* simple modal */
+    .modal{position:fixed;inset:0;background:rgba(176, 171, 171, 0.7);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal-card{background:#dfdfe4;padding:18px;border-radius:12px;max-width:520px;width:100%;border:1px solid rgba(255,255,255,0.06)}
+    .modal-card h4{margin-bottom:8px}
+    .field{margin-bottom:10px}
+    input,textarea,select{width:100%;padding:8px;border-radius:6px;border:1px solid rgba(138, 137, 137, 0.06);background:#0b0b0b;color:#fff}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>LEARNORA </h1>
+      <small>Training | Freshers Guide | Tech News</small>
+    </div>
+    <nav>
+      <a href="#courses">Courses</a>
+      <a href="#about">About</a>
+      <a href="register.html">Register</a>
+      <a href="https://www.instagram.com/">Instagram</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Become a Job-ready Full‑Stack Developer</h2>
+      <p>Practical, project-based online courses for beginners and freshers. Learn frontend, backend, and databases — build real projects and get placement support.</p>
+
+      <div class="video-wrap">
+         <img src="C:\Users\CSELAB5\c1\cd image.jpg" width="900" height="450">
+      </div>
+
+      <div class="tags center">
+        <span class="tag">Live Classes</span>
+        <span class="tag">Recorded Sessions</span>
+        <span class="tag">Placement Support</span>
+        <span class="tag">Certificates</span>
+      </div>
+    </section>
+
+    <section id="courses">
+      <h2 style="padding:0 24px">Our Popular Courses</h2>
+      <div class="courses">
+        <!-- Course 1 -->
+        <article class="card">
+          <div class="course-meta">
+            <h3>Full Stack Web Development (Beginner → Pro)</h3>
+            <div class="price">₹12,999</div>
+          </div>
+          <div class="meta">Duration: 6 months • Mode: Online Live + Recordings</div>
+          <ul class="features">
+            <li>HTML, CSS, JavaScript, React</li>
+            <li>Node.js, Express, REST APIs</li>
+            <li>MongoDB / MySQL, Deployment (Heroku / AWS basics)</li>
+          </ul>
+          <a class="btn btn-primary" href="register.html?course=fullstack">Enroll Now</a>
+          <a class="btn btn-outline" href="#" onclick="openEnroll(event,'Full Stack Web Development (Beginner → Pro)',12999)">Buy Now</a>
+        </article>
+
+        <!-- Course 2 -->
+        <article class="card">
+          <div class="course-meta">
+            <h3>Frontend Development with React</h3>
+            <div class="price">₹6,499</div>
+          </div>
+          <div class="meta">Duration: 3 months • Mode: Recorded + Weekly Live Doubts</div>
+          <ul class="features">
+            <li>HTML5, CSS3, Flex/Grid, JavaScript ES6+</li>
+            <li>React, Hooks, Router, State Management</li>
+            <li>Portfolio Projects & Interview Prep</li>
+          </ul>
+          <a class="btn btn-primary" href="register.html?course=frontend">Enroll Now</a>
+          <a class="btn btn-outline" href="#" onclick="openEnroll(event,'Frontend Development with React',6499)">Buy Now</a>
+        </article>
+
+        <!-- Course 3 -->
+        <article class="card">
+          <div class="course-meta">
+            <h3>Python Backend & Django</h3>
+            <div class="price">₹5,999</div>
+          </div>
+          <div class="meta">Duration: 3 months • Mode: Online</div>
+          <ul class="features">
+            <li>Python fundamentals</li>
+            <li>Django, REST Framework</li>
+            <li>Authentication, Deployment & Testing</li>
+          </ul>
+          <a class="btn btn-primary" href="register.html?course=python-backend">Enroll Now</a>
+          <a class="btn btn-outline" href="#" onclick="openEnroll(event,'Python Backend & Django',5999)">Buy Now</a>
+        </article>
+
+        <!-- Course 4 -->
+        <article class="card">
+          <div class="course-meta">
+            <h3>Data Structures & Algorithms (Placement)</h3>
+            <div class="price">₹4,499</div>
+          </div>
+          <div class="meta">Duration: 2 months • Mode: Live Classes</div>
+          <ul class="features">
+            <li>Arrays, Stacks, Queues, Trees, Graphs</li>
+            <li>Problem solving, Competitive programming</li>
+            <li>Mock Interviews & Test Series</li>
+          </ul>
+          <a class="btn btn-primary" href="register.html?course=ds-algo">Enroll Now</a>
+          <a class="btn btn-outline" href="#" onclick="openEnroll(event,'Data Structures & Algorithms (Placement)',4499)">Buy Now</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="grid-2">
+      <div class="about">
+        <h3>Why Choose Learnora?</h3>
+        <p class="muted">We focus on hands-on learning, real projects, and placement readiness. Students get mentor support, recorded lectures, and a certificate on completion.</p>
+
+        <h4 style="margin-top:12px">What's included</h4>
+        <ul style="margin:10px 0 0 18px;color:#ddd">
+          <li>Live interactive sessions and doubt clearing</li>
+          <li>Capstone projects and portfolio guidance</li>
+          <li>Interview preparation & resume review</li>
+          <li>Lifetime access to recordings (for many plans)</li>
+        </ul>
+
+        <h4 style="margin-top:12px">Payment & Refunds</h4>
+        <p class="muted">Bookings are confirmed after successful payment. For refund policy and EMI options, contact us using the form or via support@learnora.com (placeholder).</p>
+      </div>
+
+      <aside class="contact card">
+        <h3>Quick Contact / Enquiry</h3>
+        <p class="muted">Ask about batch timing, scholarships, or corporate training.</p>
+        <form action="mailto:info@easysolution.academy" method="post" enctype="text/plain">
+          <div class="field">
+            <label class="muted">Name</label>
+            <input type="text" name="name" required>
+          </div>
+          <div class="field">
+            <label class="muted">Email / Phone</label>
+            <input type="text" name="contact" required>
+          </div>
+          <div class="field">
+            <label class="muted">Message</label>
+            <textarea name="message" rows="4" placeholder="Which course? Preferred timing?"></textarea>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary" type="submit">Send Enquiry</button>
+            <a class="btn btn-outline" href="register.html">Register</a>
+          </div>
+        </form>
+
+        <hr style="margin:12px 0;border-color:rgba(255,255,255,0.04)" />
+        <p class="muted">Or call / WhatsApp: +91 90000 00000 (placeholder)</p>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="max-width:1000px;margin:0 auto;padding:8px 16px">
+      <p>© LEARNORA — Empowering Young Developers</p>
+      <p class="muted">Links: <a href="register.html">Register</a> • <a href="https://www.instagram.com/">Instagram</a> • <a href="#courses">Courses</a></p>
+    </div>
+  </footer>
+
+  <!-- Simple modal for buy flow (mock) -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <button style="float:right;background:transparent;border:0;color:#fff;font-size:20px" aria-label="close" onclick="closeEnroll()">✕</button>
+      <h4 id="modal-title">Enroll</h4>
+      <p class="muted" id="modal-sub">Confirm your details to proceed</p>
+
+      <div style="margin-top:10px">
+        <div class="field">
+          <label class="muted">Full name</label>
+          <input id="stu-name" type="text" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label class="muted">Email / Phone</label>
+          <input id="stu-contact" type="text" placeholder="Email or phone">
+        </div>
+        <div class="field">
+          <label class="muted">Payment option (mock)</label>
+          <select id="pay-opt"><option>UPI</option><option>Netbanking</option><option>G-pay</option></select>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+          <button class="btn btn-outline" onclick="closeEnroll()">Cancel</button>
+          <button class="btn btn-primary" onclick="confirmEnroll()">Confirm & Pay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openEnroll(e, title, price){
+      e && e.preventDefault();
+      document.getElementById('modal').classList.add('open');
+      document.getElementById('modal').setAttribute('aria-hidden','false');
+      document.getElementById('modal-title').innerText = title;
+      document.getElementById('modal-sub').innerText = 'Price: \u20B9' + price + ' — fill details to proceed (mock)';
+    }
+    function closeEnroll(){
+      document.getElementById('modal').classList.remove('open');
+      document.getElementById('modal').setAttribute('aria-hidden','true');
+    }
+    function confirmEnroll(){
+      var name = document.getElementById('stu-name').value || 'Student';
+      var contact = document.getElementById('stu-contact').value || 'contact';
+      alert('Thank you, ' + name + '. Enrollment request received. We will contact you at ' + contact + '. (This is a mock flow.)');
+      closeEnroll();
+    }
+  </script>
+</body>
+</html>
